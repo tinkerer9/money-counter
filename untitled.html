@@ -1,0 +1,248 @@
+<!-- /index.html -->
+
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Money Counter $$$</title>
+
+    <link rel="icon" type="image/x-icon" href="images/favicon.jpeg">
+
+    <style>
+        body {
+            text-align: center;
+        }
+
+        button {
+            border-radius: 10px;
+            padding: 5px;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            transition-duration: 0.4s;
+            -webkit-transition-duration: 0.4s;
+            background-color: white; 
+            color: black; 
+            border: 2px solid #4CAF50;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        h1, h2, button, input, p {
+            font-family: "Copperplate";
+        }
+
+        input {
+            border-radius: 10px;
+            padding: 5px;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            transition-duration: 0.4s;
+            -webkit-transition-duration: 0.4s;
+            background-color: white; 
+            color: black; 
+            border: 2px solid #4CAF50;
+            margin: 5px;
+            margin-left: 0px;
+            width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Money Counter</h1><hr><br>
+
+    <button onclick="penny()">Penny (Q)</button>
+    <button onclick="nickel()">Nickel (W)</button>
+    <button onclick="dime()">Dime (E)</button>
+    <button onclick="quarter()">Quarter (R)</button>
+    <button onclick="half()">Half Dollar (T)</button><br><br>
+
+    <button onclick="dollar()">Dollar (1)</button>
+    <button onclick="two()">2 Dollar Bill (2)</button>
+    <button onclick="five()">5 Dollar Bill (5)</button>
+    <button onclick="ten()">10 Dollar Bill (Y)</button>
+    <button onclick="twenty()">20 Dollar Bill (U)</button>
+    <button onclick="fifty()">50 Dollar Bill (I)</button>
+    <button onclick="hundred()">100 Dollar Bill (O)</button><br><br>
+
+    <button onclick="customMoney()">Custom Amount $</button><input type="number" id="custom" value="0"; placeholder="$$$"><br>
+    <button onclick="zeroMoney()">Reset Money to 0</button>
+
+    <h2 id="money">Money Displayed Here</h2>
+    <p>Confused? Take a look at the <a href="https://moneycounter.w3spaces.com/how_to_use/">Instructions</a>.</p>
+
+    <script>
+        var money = 0.00;
+
+        function penny() {
+            money += 0.01;
+            moreMoney();
+        }
+
+        function nickel() {
+            money += 0.05;
+            moreMoney();
+        }
+
+        function dime() {
+            money += 0.10;
+            moreMoney();
+        }
+
+        function quarter() {
+            money += 0.25;
+            moreMoney();
+        }
+
+        function half() {
+            money += 0.50;
+            moreMoney();
+        }
+
+        function dollar() {
+            money += 1;
+            moreMoney();
+        }
+
+        function two() {
+            money += 2;
+            moreMoney();
+        }
+
+        function five() {
+            money += 5;
+            moreMoney();
+        }
+
+        function ten() {
+            money += 10;
+            moreMoney();
+        }
+
+        function twenty() {
+            money += 20;
+            moreMoney();
+        }
+
+        function fifty() {
+            money += 50;
+            moreMoney();
+        }
+
+        function hundred() {
+            money += 100;
+            moreMoney();
+        }
+
+        function customMoney() {
+            var custom = document.getElementById("custom").value;
+            custom = parseInt(custom);
+            money += custom;
+            moreMoney();
+            document.getElementById("custom").value = "0";
+        }
+
+        function zeroMoney() {
+            money = 0;
+            moreMoney();
+        }
+
+        function moreMoney() {
+            money = round(money);
+            document.getElementById("money").innerHTML = "$" + money;
+        }
+
+        function round(num) {
+            var m = Number((Math.abs(num) * 100).toPrecision(15));
+            return Math.round(m) / 100 * Math.sign(num);
+        }
+
+        document.addEventListener('keyup', (event) => {
+            var name = event.key;
+
+            switch (name) {
+                case "q":
+                    penny();
+                    break;
+                case "w":
+                    nickel();
+                    break;
+                case "e":
+                    dime();
+                    break;
+                case "r":
+                    quarter();
+                    break;
+                case "t":
+                    half();
+                    break;
+                case "1":
+                    dollar();
+                    break;
+                case "2":
+                    two();
+                    break;
+                case "5":
+                    five();
+                    break;
+                case "y":
+                    ten();
+                    break;
+                case "u":
+                    twenty();
+                    break;
+                case "i":
+                    fifty();
+                    break;
+                case "o":
+                    hundred();
+                    break;
+                }
+        }, false);
+    </script>
+</body>
+</html>
+
+<!-- /how_to_use/index.html -->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>How to use Money Connter $$$</title>
+        
+        <link rel="icon" type="image/x-icon" href="https://moneycounter.w3spaces.com/images/favicon.jpeg">
+
+        <style>
+            img {
+                width: 500px;
+            }
+
+            li {
+                font-size: 12pt;
+            }
+
+            h1 {
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Instructions:</h1><hr>
+        <ol>
+        <li>Open <a href="https://moneycounter.w3spaces.com">https://moneycounter.w3spaces.com</a>.</li>
+        <li>Count money.<h1 id="-alt-text-https-moneycounter-w3spaces-com-instruction_pictures-pictureone-png-"><img src="https://moneycounter.w3spaces.com/images/pictureOne.png" alt="alt text"></h1>
+        </li>
+        <li>For each bill or coin, press the corresponding button shown.<ul>
+        <li>You can also use keypresses with the charachter shown in parentheses () to count.<h1 id="-alt-text-https-moneycounter-w3spaces-com-instruction_pictures-picturethree-png-"><img src="https://moneycounter.w3spaces.com/images/pictureThree.png" alt="alt text"></h1>
+        </li>
+        </ul>
+        </li>
+        <li>Money is displayed at the bottom.<h1 id="-alt-text-https-moneycounter-w3spaces-com-instruction_pictures-picturefour-png-"><img src="https://moneycounter.w3spaces.com/images/pictureFour.png" alt="alt text"></h1>
+        </li>
+        </ol>
+    </body>
+</html>
